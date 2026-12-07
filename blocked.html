@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Shorts Not Found | NoMoreShorts</title>
+  <link rel="stylesheet" href="blocked.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="status-row">
+        <span class="pill pill-red">404 • BLOCKED</span>
+        <span class="pill pill-muted" id="daysProtectedPill">Day 1 protected</span>
+      </div>
+      <h1 class="headline" id="headline">404: Infinite Scroll Not Found</h1>
+      <p class="subhead" id="subhead">
+        YouTube Shorts was intercepted before it could hijack your next 30 minutes.
+      </p>
+    </header>
+
+    <section class="goal-card" aria-label="Personal reminder">
+      <div class="goal-header">
+        <span class="section-label">YOUR REMINDER</span>
+        <button type="button" class="text-btn" id="editGoalBtn">Edit</button>
+      </div>
+      <p class="goal-text" id="goalText"></p>
+      <form class="goal-form hidden" id="goalForm">
+        <input
+          type="text"
+          id="goalInput"
+          maxlength="160"
+          placeholder="Remind yourself why you blocked Shorts..."
+          autocomplete="off"
+        />
+        <div class="goal-form-actions">
+          <button type="submit" class="btn btn-primary btn-sm">Save</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="cancelGoalBtn">Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="stats-grid" aria-label="Blocking statistics">
+      <div class="stat-card">
+        <span class="stat-label">Blocked Today</span>
+        <strong class="stat-value" id="blockedToday">0</strong>
+        <span class="stat-meta" id="blockedWeek">0 this week</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-label">Total Blocked</span>
+        <strong class="stat-value" id="totalBlocked">0</strong>
+        <span class="stat-meta">since you installed this</span>
+      </div>
+      <div class="stat-card stat-card-accent">
+        <span class="stat-label">Est. Time Saved</span>
+        <strong class="stat-value" id="timeSaved">0 min</strong>
+        <span class="stat-meta" id="timeSavedMeta">~10 min per avoided scroll</span>
+      </div>
+    </section>
+
+    <section class="insight-card" aria-label="Focus insight">
+      <div class="insight-header">
+        <span class="section-label" id="insightCategory">BRAIN HACK</span>
+        <button type="button" class="text-btn" id="nextInsightBtn">Next insight →</button>
+      </div>
+      <h2 class="insight-title" id="insightTitle"></h2>
+      <p class="insight-body" id="insightBody"></p>
+    </section>
+
+    <footer class="actions">
+      <a class="btn btn-primary" href="https://www.youtube.com/" id="ytHomeBtn">
+        Back to YouTube Home
+      </a>
+      <a class="btn btn-accent hidden" href="#" id="productiveBtn">
+        Open Focus Link
+      </a>
+      <button type="button" class="btn btn-ghost" id="closeTabBtn">
+        Close Tab
+      </button>
+    </footer>
+  </main>
+
+  <script src="blocked.js"></script>
+</body>
+</html>

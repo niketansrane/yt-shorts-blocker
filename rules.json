@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "extensionPath": "/blocked.html"
+      }
+    },
+    "condition": {
+      "regexFilter": "^https?://(www\\.|m\\.)?youtube\\.com/shorts(/|\\?|#|$)",
+      "resourceTypes": ["main_frame"]
+    }
+  }
+]

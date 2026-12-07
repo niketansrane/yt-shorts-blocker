@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NoMoreShorts</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup">
+    <header class="header">
+      <div class="brand">
+        <span class="dot"></span>
+        <h1>NoMoreShorts</h1>
+      </div>
+      <span class="badge" id="daysBadge">Day 1</span>
+    </header>
+
+    <section class="stats-row">
+      <div class="stat-box">
+        <span class="stat-num" id="statToday">0</span>
+        <span class="stat-lbl">Today</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num" id="statTotal">0</span>
+        <span class="stat-lbl">Total</span>
+      </div>
+      <div class="stat-box stat-box-green">
+        <span class="stat-num" id="statTime">0m</span>
+        <span class="stat-lbl">Saved</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <label class="toggle-row" for="hideShortsToggle">
+        <div>
+          <div class="toggle-title">Hide Shorts from YouTube UI</div>
+          <div class="toggle-desc">Removes sidebar tab &amp; Shorts shelves</div>
+        </div>
+        <input type="checkbox" id="hideShortsToggle" />
+        <span class="switch" aria-hidden="true"></span>
+      </label>
+    </section>
+
+    <form class="card settings-form" id="settingsForm">
+      <div class="field">
+        <label for="goalInput">Your "Why" Reminder</label>
+        <textarea
+          id="goalInput"
+          rows="2"
+          maxlength="160"
+          placeholder="Remind yourself why you're skipping Shorts..."
+        ></textarea>
+      </div>
+
+      <div class="field">
+        <label for="productiveUrlInput">Focus Link URL (optional)</label>
+        <input
+          type="url"
+          id="productiveUrlInput"
+          placeholder="https://docs.python.org"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="field">
+        <label for="productiveLabelInput">Focus Button Label</label>
+        <input
+          type="text"
+          id="productiveLabelInput"
+          maxlength="40"
+          placeholder="Open Focus Link"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="form-footer">
+        <span class="save-status" id="saveStatus"></span>
+        <button type="submit" class="btn-save">Save Settings</button>
+      </div>
+    </form>
+
+    <footer class="footer-links">
+      <button type="button" class="link-btn" id="previewBtn">Preview 404 page</button>
+      <button type="button" class="link-btn link-danger" id="resetStatsBtn">Reset stats</button>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

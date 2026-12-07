@@ -1,0 +1,34 @@
+/* Hide YouTube Shorts UI elements when enabled via html[data-yt-shorts-hidden="true"] */
+
+/* Left navigation sidebar (full & mini) */
+html[data-yt-shorts-hidden="true"] ytd-guide-entry-renderer:has(> a[title="Shorts"]),
+html[data-yt-shorts-hidden="true"] ytd-guide-entry-renderer:has(a[href="/shorts"]),
+html[data-yt-shorts-hidden="true"] ytd-mini-guide-entry-renderer:has(> a[title="Shorts"]),
+html[data-yt-shorts-hidden="true"] ytd-mini-guide-entry-renderer[aria-label="Shorts"],
+html[data-yt-shorts-hidden="true"] ytm-pivot-bar-item-renderer:has(.pivot-shorts) {
+  display: none !important;
+}
+
+/* Shorts shelves on Home, Subscriptions, Search, and Channel pages */
+html[data-yt-shorts-hidden="true"] ytd-reel-shelf-renderer,
+html[data-yt-shorts-hidden="true"] ytd-rich-shelf-renderer[is-shorts],
+html[data-yt-shorts-hidden="true"] ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html[data-yt-shorts-hidden="true"] grid-shelf-view-model:has(a[href^="/shorts/"]),
+html[data-yt-shorts-hidden="true"] ytm-reel-shelf-renderer {
+  display: none !important;
+}
+
+/* Individual Shorts cards in feeds, search results, and related videos */
+html[data-yt-shorts-hidden="true"] ytd-video-renderer:has(a[href^="/shorts/"]),
+html[data-yt-shorts-hidden="true"] ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+html[data-yt-shorts-hidden="true"] ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+html[data-yt-shorts-hidden="true"] ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+html[data-yt-shorts-hidden="true"] ytm-shorts-lockup-view-model,
+html[data-yt-shorts-hidden="true"] ytm-shorts-lockup-view-model-v2 {
+  display: none !important;
+}
+
+/* Channel page "Shorts" tab */
+html[data-yt-shorts-hidden="true"] yt-tab-shape[tab-title="Shorts"] {
+  display: none !important;
+}
