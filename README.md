@@ -22,6 +22,26 @@ A lightweight Manifest V3 Chrome extension that strictly blocks YouTube Shorts, 
 5. Pin **NoMoreShorts** to your toolbar (puzzle icon → pin) to view stats and customize your reminder / focus link.
 
 ## How to Test
+
+### Automated End-to-End Tests (Playwright + Real Chromium)
+```bash
+npm install
+npx playwright install chromium
+npm test
+```
+
+The E2E suite loads the real unpacked Manifest V3 extension in headless Chromium and verifies:
+- Direct Shorts URLs (`youtube.com/shorts*`, `m.youtube.com/shorts*`) redirect via `declarativeNetRequest`
+- Regular YouTube pages (`/`, `/watch`, search queries, `@shorts*` channels) are never blocked
+- Refreshing `blocked.html` and opening `?preview=1` do not double-count stats
+- In-page link clicks and YouTube SPA `history.pushState` transitions redirect cleanly
+- `hide-shorts.css` hides Shorts UI elements and toggles live from `popup.html`
+- Personal reminder editing, Focus Link URL validation, and stats reset persist properly
+
+### Pre-Commit Hook
+This repo includes a versioned pre-commit hook in `.githooks/pre-commit` that validates `manifest.json` / `rules.json` and runs `npm test` automatically before every commit. Running `npm install` activates it via `git config core.hooksPath .githooks`.
+
+### Manual Test in Chrome
 1. Paste `https://www.youtube.com/shorts` or any Shorts URL directly in the address bar → immediately redirects to the custom 404 page.
 2. Open `https://www.youtube.com/` → Shorts sidebar entry and Shorts shelves are hidden.
 3. Click the extension icon in Chrome's toolbar to customize your reminder, set an optional Focus Link, or preview the 404 page.

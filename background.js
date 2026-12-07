@@ -137,6 +137,7 @@ chrome.runtime.onInstalled.addListener(() => {
 });
 
 // Catch YouTube SPA client-side route transitions (history.pushState / replaceState)
+// Direct URL loads/reloads are handled instantaneously by declarativeNetRequest (rules.json).
 chrome.webNavigation.onHistoryStateUpdated.addListener(
   (details) => {
     if (details.frameId === 0 && isShortsUrl(details.url)) {
@@ -146,19 +147,9 @@ chrome.webNavigation.onHistoryStateUpdated.addListener(
   { url: [{ hostSuffix: "youtube.com" }] }
 );
 
-// Fallback for standard navigations if DNR wasn't triggered
-chrome.webNavigation.onBeforeNavigate.addListener(
-  (details) => {
-    if (details.frameId === 0 && isShortsUrl(details.url)) {
-      redirectTabToBlocked(details.tabId);
-    }
-  },
-  { url: [{ hostSuffix: "youtube.com" }] }
-);
-
-// Secondary safety net for tab URL updates
-chrome.tabs.onUpdated.addListener((tabId, changeInfo) => {
-  if (changeInfo.url && isShortsUrl(changeInfo.url)) {
+// Secondary safety net for tab URL updates once loading finishes or SPA updates tab URL
+chrome.tabs.onUpdated.addListener((tabId, changeInfo, tab) => {
+  if (changeInfo.status === "complete" && tab?.url && isShortsUrl(tab.url)) {
     redirectTabToBlocked(tabId);
   }
 });

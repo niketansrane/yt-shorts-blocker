@@ -1,6 +1,11 @@
 # Chrome generated ruleset cache when loading unpacked
 _metadata/
 
+# Dependencies & test artifacts
+node_modules/
+test-results/
+playwright-report/
+
 # OS & editor files
 .DS_Store
 Thumbs.db

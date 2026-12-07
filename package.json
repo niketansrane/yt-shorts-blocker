@@ -1,0 +1,24 @@
+{
+  "name": "yt-shorts-blocker",
+  "version": "1.0.0",
+  "description": "A lightweight Manifest V3 Chrome extension that strictly blocks YouTube Shorts, removes Shorts from YouTube's UI, and redirects you to a motivating 404 page with stats and practical focus insights.",
+  "main": "background.js",
+  "scripts": {
+    "test": "playwright test",
+    "prepare": "git config core.hooksPath .githooks"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/niketansrane/yt-shorts-blocker.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/niketansrane/yt-shorts-blocker/issues"
+  },
+  "homepage": "https://github.com/niketansrane/yt-shorts-blocker#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.0-alpha-2026-11-30"
+  }
+}
